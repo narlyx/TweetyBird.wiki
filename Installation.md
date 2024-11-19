@@ -1,6 +1,7 @@
-# Installation
+# Note
 Eventually, TweetyBird is planned to be release on Maven Central to simply the installation process, however, the only way to install TweetyBird is by downloading/cloning this repository.
 
+# Manually
 <details>
 <summary>Click here</summary>
 
