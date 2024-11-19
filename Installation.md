@@ -2,9 +2,6 @@
 Eventually, TweetyBird is planned to be release on Maven Central to simply the installation process, however, the only way to install TweetyBird currently is manually by downloading/cloning this repository.
 
 # Manually
-<details>
-<summary>Click here</summary>
-
 ### 1.0 Downloading
 First you will need to download the repository, if you are experienced with Github, all you need to do is clone the repository, download a branch, or download a release. For this guide, we will simply download the master branch by clicking <a href="https://github.com/narlyx/TweetyBird/archive/refs/heads/master.zip">here</a>.
 
@@ -39,4 +36,3 @@ Replace `<Your TweetyBird folder name>` with the name of your TweetyBird folder 
 Finally, we need to sync the project, make sure you are connected to the internet and run Gradle Sync. If you are using Android Studio, you will have recived many prompts by now to sync the project, you can also sync the project in the waffle menu of Android Studio. Once the sync is done, you are ready to setup and use TweetyBird!
 
 If any errors occur durring the build related to TweetyBird, feel free to submit an issue <a href="https://github.com/narlyx/TweetyBird/issues">here!</a>
-</details>
