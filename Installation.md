@@ -16,7 +16,7 @@ For Java to recognise that we are trying to use a new library, the folder we dow
 Next, we need to make sure Gradle (the compiler that TweetyBird and the FTC SDK uses) knows where TweetyBird is at.
 
 In the root directory of your SDK, edit the file named `settings.gradle` and add the following to the end:
-```
+```java
 include ':<Your TweetyBird folder name>'
 ```
 And of course replace `<Your TweetyBird folder name>` with the name of your TweetyBird folder that was downloaded, in our case this line should look like `include ':TweetyBird-master'`
@@ -27,7 +27,7 @@ The next file we need to edit will tell Gradle to implement TweetyBird allowing 
 For FTC, the file we should edit is in the root directory and called `build.dependancies.gradle`, but for most other projects edit the `build.gradle` file.
 
 Scroll down to the `dependancies {}` block and add the following line:
-```
+```java
 implementation project(path: ':<Your TweetyBird folder name>')
 ```
 Replace `<Your TweetyBird folder name>` with the name of your TweetyBird folder that was added to your SDK, in our case this line should look like `implementation project(path: ':TweetyBird-master')`
