@@ -1,12 +1,12 @@
-# Maven Central (automated and reconmended)
+# Maven Central (automated and recommended)
 ### 1.0 build.gradle
 The only file that we need to edit will simply tell Gradle to go out and download TweetyBird from Maven Central.
 
-For FTC, the file we should edit is in the root directory and called `build.dependancies.gradle`, but for most other projects edit the `build.gradle` file.
+For FTC, the file we should edit is in the root directory and called `build.dependencies.gradle`, but for most other projects edit the `build.gradle` file.
 
 Look for the `repositories {}` block and ensure that `mavenCentral()` is listed within the block.
 
-Next scroll down to the `dependancies {}` block and add the following line:
+Next scroll down to the `dependencies {}` block and add the following line:
 ```
 implementation 'dev.narlyx:tweetybird:<Target version here>'
 ```
