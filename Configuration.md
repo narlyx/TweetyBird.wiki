@@ -109,3 +109,58 @@ MyCustomOdometer myOdometer = new MyCustomOdometer();
 ```
 
 # Drivers
+TweetyBird's driver interface is required for operation and acts as a output layer for TweetyBird allowing you to control your robot using X, Y, Z, and speed values. You can either use a premade example included TweetyBird or create your own to custom fit your robot. Keep in mind all example classes are run independently from TweetyBird, and can even be used without TweetyBird for movement!
+
+## Mecanum
+Mecanum is a driver included with TweetyBird designed for FTC robotics with a macanum based drivetrain using 4 DcMotors.
+### 1.0 Importing
+To import Mecanum driver, simply add the following to the top of your Java file after the package definition:
+```
+import dev.narlyx.tweetybird.Drivers.Mecanum;
+```
+
+### 1.1 Building
+Macanum driver also utilises Java's builder pattern and can be built like this:
+```java
+Mecanum driver;
+
+driver = new Mecanum.Builder()
+    // Your configuration options here
+    .build();
+```
+### 1.2 Configuration
+Please reference the "Method Summary" of Mecanum.Builder's Java Doc page for a list of required configuration options for the builder, this page can be found <a href="https://narlyx.github.io/TweetyBird/dev/narlyx/tweetybird/Drivers/Mecanum.Builder.html">here</a>.
+
+An exmaple configuration for FTC could look like this (do not use this configuration, it contains imaginary values):
+```java
+Mecanum driver;
+
+driver = new Mecanum.Builder()
+    .setFrontLeftMotor(robotConfiguration.frontLeftMotor) // Front left motor instance
+    .setFrontRightMotor(robotConfiguration.frontRightMotor) // Front right motor instance
+    .setBackLeftMotor(robotConfiguration.backLeftMotor) // Back left motor isntance
+    .setBackRightMotor(robotConfiguration.backRightMotor) // Back right motor isntance
+    .build();
+```
+
+Make sure that your motors are configured towhere if you apply positive power (anything above 0) the will spin in the forward direction of the robot.
+
+## Custom
+A custom driver class may be required for TweetyBird if you do not have what is required for any of the examples or your robot is not a part of FTC, thankfully, we belive we made it pretty easy to create your own to use with TweetyBird!
+
+Here is an example of how you can create a custom odometer class:
+```java
+class MyCustomDriver implements TweetyBird.Driver{
+    @Override
+    public void setHeading(double axial, double lateral, double yaw, double speed) {
+        // Your code here to parse and execute these values
+    }
+
+    @Override
+    public void stopAndHold() {
+        // This method should completly stop the robot, TweetyBird will call this when coming to a complete stop
+        // You do not need to add functioanlity to this method, it is purely a hook for extra actions
+    }
+}
+MyCustomDriver myDriver = new MyCustomDriver();
+```
